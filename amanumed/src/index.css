@@ -1,0 +1,55 @@
+/* Importar Tailwind v4 */
+@import "tailwindcss";
+
+/* Definir el tema y animaciones personalizadas aquí */
+@theme {
+  /* Definimos la animación 'slideDown' */
+  --animate-slideDown: slideDown 0.5s ease-out;
+  --animate-fadeIn: fadeIn 0.3s ease-out;
+
+  /* Definimos los keyframes */
+  @keyframes slideDown {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Utilidades estándar CSS (igual que antes) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
