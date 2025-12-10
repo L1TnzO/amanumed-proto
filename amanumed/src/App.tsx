@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
-  User, Heart, Activity, Thermometer, Plus,
-  FileText, CheckCircle, LogOut, TestTube, Syringe, Pill,
-  Mic, StopCircle, Sparkles, Zap, X, Cpu, MessageSquare,
-  ChevronRight, Trash2, Minimize2
+  User, Activity, Plus,
+  FileText, CheckCircle, Pill,
+  Mic, StopCircle, Sparkles, Zap, Cpu, MessageSquare,
+  ChevronRight, Trash2
 } from 'lucide-react';
 
 // --- CONSTANTES Y DATOS ESTÁTICOS ---
@@ -120,7 +120,7 @@ const TypewriterInput = ({ value, isTyping, onComplete, className, placeholder, 
       let i = 0;
       const typeChar = () => {
         if (i < value.length) {
-          setDisplay(prev => value.substring(0, i + 1));
+          setDisplay(() => value.substring(0, i + 1));
           i++;
           setTimeout(typeChar, Math.random() * 5 + 2); // Un poco más rápido para la demo
         } else {
@@ -203,7 +203,7 @@ const IntegratedRayenAmanuMed = () => {
   const [reviewTab, setReviewTab] = useState<'TRANSCRIPT' | 'DATA'>('DATA');
   const [structuredData, setStructuredData] = useState(INITIAL_STRUCTURED_DATA);
   const [dialogue] = useState(INITIAL_DIALOGUE);
-  const [audioLevel, setAudioLevel] = useState(10);
+
 
   // Estados de UI Copilot (Menos invasivo)
   const [isSidebarHovered, setIsSidebarHovered] = useState(false);
@@ -213,13 +213,7 @@ const IntegratedRayenAmanuMed = () => {
   const [injectionPhase, setInjectionPhase] = useState<string | null>(null);
   const [isTypingField, setIsTypingField] = useState(false);
 
-  // Efecto de Audio
-  useEffect(() => {
-    if (amanuStep === 'RECORDING') {
-      const interval = setInterval(() => setAudioLevel(Math.random() * 100), 100);
-      return () => clearInterval(interval);
-    }
-  }, [amanuStep]);
+
 
   // ORQUESTADOR DE INYECCIÓN
   const startInjection = async () => {
